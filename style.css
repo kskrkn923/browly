@@ -1,0 +1,243 @@
+:root {
+    --primary-neon: #39FF14;
+    --bg-dark: #050505;
+    --text-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Teko', sans-serif;
+    overflow-x: hidden;
+    /* Safari Crispness */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ... existing code ... */
+
+.card h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    /* Fix for long German words popping out */
+    word-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+/* Logo */
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 50px;
+    filter: drop-shadow(0 0 5px rgba(57, 255, 20, 0.5));
+    transition: filter 0.3s;
+}
+
+.logo-img:hover {
+    filter: drop-shadow(0 0 20px rgba(57, 255, 20, 0.9));
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-neon);
+}
+
+/* Buttons */
+.cyber-btn,
+.cyber-btn-small {
+    background: transparent;
+    border: 2px solid var(--primary-neon);
+    color: var(--primary-neon);
+    padding: 10px 30px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.2);
+}
+
+.cyber-btn-small {
+    padding: 5px 15px;
+    font-size: 1rem;
+}
+
+.cyber-btn:hover,
+.cyber-btn-small:hover {
+    background: var(--primary-neon);
+    color: var(--bg-dark);
+    box-shadow: 0 0 30px var(--primary-neon);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #111 0%, var(--bg-dark) 70%);
+}
+
+.hero h1 {
+    font-size: 8rem;
+    margin: 0;
+    line-height: 0.9;
+    color: var(--text-white);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+}
+
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--primary-neon);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(10px, 9999px, 81px, 0);
+    }
+
+    20% {
+        clip: rect(62px, 9999px, 13px, 0);
+    }
+
+    40% {
+        clip: rect(28px, 9999px, 5px, 0);
+    }
+
+    60% {
+        clip: rect(84px, 9999px, 76px, 0);
+    }
+
+    80% {
+        clip: rect(4px, 9999px, 21px, 0);
+    }
+
+    100% {
+        clip: rect(56px, 9999px, 98px, 0);
+    }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    color: #cccccc;
+    letter-spacing: 2px;
+}
+
+/* Sections */
+section {
+    padding: 100px 40px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 4rem;
+    color: var(--primary-neon);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: var(--glass-bg);
+    padding: 40px;
+    border: 1px solid #333;
+    width: 300px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+}
+
+.card h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    /* Fix for long German words */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    line-height: 1.1;
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+    color: #555;
+    font-size: 0.9rem;
+}

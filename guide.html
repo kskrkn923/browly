@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Finder | BROWLY</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 100px;
+        }
+
+        .wizard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .option-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            padding: 30px;
+            width: 200px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-card:hover,
+        .option-card.selected {
+            border-color: #39FF14;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+            background: rgba(57, 255, 20, 0.05);
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        input {
+            background: transparent;
+            border: 1px solid #555;
+            padding: 15px;
+            color: white;
+            font-size: 1.5rem;
+            width: 150px;
+            text-align: center;
+            font-family: 'Teko', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #39FF14;
+        }
+
+        .result-box {
+            border: 2px solid #39FF14;
+            padding: 40px;
+            margin-top: 20px;
+            background: rgba(57, 255, 20, 0.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo-link">
+                <img src="logo.svg" alt="BROWLY Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Startseite</a></li>
+                <li><a href="guide.html" style="color: #39FF14">Gear Finder</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="wizard-container">
+
+        <!-- STEP 1: SPORTART -->
+        <div id="step-1" class="step active">
+            <h2>WÄHLE DEINEN KAMPF</h2>
+            <div class="option-grid">
+                <div class="option-card" onclick="selectSport('boxen')">
+                    <h3>BOXEN</h3>
+                </div>
+                <div class="option-card" onclick="selectSport('bjj')">
+                    <h3>BJJ / GRAPPLING</h3>
+                </div>
+                <div class="option-card" onclick="selectSport('kickboxen')">
+                    <h3>KICKBOXEN</h3>
+                </div>
+                <div class="option-card" onclick="selectSport('mma')">
+                    <h3>MMA</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: DATEN -->
+        <div id="step-2" class="step">
+            <h2>DEINE STATS</h2>
+            <div class="input-group">
+                <input type="number" id="height" placeholder="cm">
+            </div>
+            <div class="input-group">
+                <input type="number" id="weight" placeholder="kg">
+            </div>
+            <button class="cyber-btn" onclick="calculateGear()">BERECHNEN</button>
+            <br><br>
+            <a href="#" onclick="restartGuide()" style="color: #666; font-size: 0.9rem;">Zurück</a>
+        </div>
+
+        <!-- STEP 3: ERGEBNIS -->
+        <div id="step-3" class="step">
+            <h2>DEIN SETUP</h2>
+            <div id="result-content" class="result-box">
+                <!-- Result will be injected here -->
+            </div>
+            <br>
+            <a href="https://www.ebay.de/usr/browly-fightgear" target="_blank" class="cyber-btn">SET AUF EBAY KAUFEN</a>
+            <br><br>
+            <a href="#" onclick="restartGuide()" style="color: #666;">Neu starten</a>
+        </div>
+
+    </div>
+
+    <script src="guide.js"></script>
+</body>
+
+</html>

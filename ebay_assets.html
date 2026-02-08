@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BROWLY eBay Assets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #222;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 40px;
+            color: #aaa;
+        }
+
+        .asset-container {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .label {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #39FF14;
+            text-transform: uppercase;
+        }
+
+        /* ASSET STYLES */
+        :root {
+            --primary-neon: #39FF14;
+            --bg-dark: #050505;
+        }
+
+        /* Banner: 1200x270 (Standard eBay Header recommendation) */
+        .banner-box {
+            width: 1200px;
+            height: 270px;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #555;
+            /* for visibility only */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            box-sizing: border-box;
+        }
+
+        /* Background Pattern for Banner */
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(45deg, rgba(57, 255, 20, 0.05) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(57, 255, 20, 0.05) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(57, 255, 20, 0.05) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(57, 255, 20, 0.05) 75%);
+            background-size: 20px 20px;
+            z-index: 0;
+        }
+
+        .banner-text {
+            font-family: 'Teko', sans-serif;
+            z-index: 10;
+        }
+
+        .banner-title {
+            font-size: 80px;
+            font-weight: 800;
+            font-style: italic;
+            color: white;
+            text-transform: uppercase;
+            line-height: 0.9;
+            text-shadow: 3px 3px 0 var(--primary-neon);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .banner-subtitle {
+            font-size: 30px;
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-top: 5px;
+        }
+
+        .banner-slogan {
+            font-family: 'Teko', sans-serif;
+            font-size: 40px;
+            color: var(--primary-neon);
+            border: 2px solid var(--primary-neon);
+            padding: 10px 30px;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+            transform: skew(-10deg);
+        }
+
+        /* Profile: Square 300x300 */
+        .profile-box {
+            width: 300px;
+            height: 300px;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #555;
+            position: relative;
+        }
+
+        .profile-content {
+            text-align: center;
+        }
+
+        .profile-b {
+            font-family: 'Arial', sans-serif;
+            font-weight: 900;
+            font-size: 180px;
+            color: var(--bg-dark);
+            -webkit-text-stroke: 4px var(--primary-neon);
+            filter: drop-shadow(0 0 10px var(--primary-neon));
+            line-height: 1;
+        }
+
+        .profile-ring {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 5px solid var(--primary-neon);
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Deine eBay Assets</h1>
+    <p>Benutze das "Snipping Tool" (Windows + Shift + S), um diese Bereiche auszuschneiden und als Bild zu speichern.
+    </p>
+
+    <div class="asset-container">
+        <div class="label">eBay Banner (1200 x 270)</div>
+        <div class="banner-box">
+            <div class="banner-bg"></div>
+            <div class="banner-text">
+                <div class="banner-title">BROWLY</div>
+                <div class="banner-subtitle">FIGHTGEAR</div>
+            </div>
+            <div class="banner-slogan">
+                NEXT LEVEL GEAR
+            </div>
+        </div>
+    </div>
+
+    <div class="asset-container">
+        <div class="label">eBay Profilbild (300 x 300)</div>
+        <div class="profile-box">
+            <div class="profile-ring"></div>
+            <div class="profile-content">
+                <div class="profile-b">B</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<svg width="300" height="60" viewBox="0 0 300 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Neon Glow Filter -->
+  <defs>
+    <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Symbol: A stylised Fist/Shield shape -->
+  <path d="M10,10 L30,5 L50,10 L50,50 L30,55 L10,50 Z" 
+        fill="none" 
+        stroke="#39FF14" 
+        stroke-width="3" 
+        filter="url(#neon-glow)" />
+  
+  <text x="30" y="38" 
+        font-family="Arial, sans-serif" 
+        font-weight="bold" 
+        font-size="24" 
+        fill="#39FF14" 
+        text-anchor="middle"
+        filter="url(#neon-glow)">B</text>
+
+  <!-- Text: BROWLY (shifted and canvas widened) -->
+  <text x="65" y="40" 
+        font-family="sans-serif" 
+        font-weight="900" 
+        font-style="italic" 
+        font-size="32" 
+        fill="white"
+        letter-spacing="4">
+    BROWLY
+  </text>
+  
+  <!-- Underline - extended length -->
+  <line x1="65" y1="48" x2="230" y2="48" stroke="#39FF14" stroke-width="3" filter="url(#neon-glow)" />
+</svg>
